@@ -1,11 +1,15 @@
 import express from 'express';import pg from 'pg';import jwt from 'jsonwebtoken';import cookieParser from 'cookie-parser';
-import {OAuth2Client} from 'google-auth-library';import path from 'path';import {fileURLToPath} from 'url';
-const {DATABASE_URL,GOOGLE_CLIENT_ID,SESSION_SECRET,ANTHROPIC_API_KEY,LLM_BASE_URL='https://api.anthropic.com',LLM_MODEL='claude-sonnet-5-5',DAILY_LIMIT='50',PORT=3000,NODE_ENV}=process.env;
+import crypto from 'crypto';import path from 'path';import {fileURLToPath} from 'url';
+const {DATABASE_URL,SESSION_SECRET,ANTHROPIC_API_KEY,LLM_BASE_URL='https://api.anthropic.com',LLM_MODEL='claude-sonnet-5-5',DAILY_LIMIT='50',PORT=3000,NODE_ENV}=process.env;
 if(!SESSION_SECRET||!DATABASE_URL)throw new Error('ต้องตั้ง SESSION_SECRET และ DATABASE_URL');
 const prod=NODE_ENV==='production',db=new pg.Pool({connectionString:DATABASE_URL,ssl:prod?{rejectUnauthorized:false}:false});
 const q=(s,p)=>db.query(s,p).then(r=>r.rows);
 await db.query(`
-create table if not exists users(id serial primary key,google_sub text unique not null,email text,name text,picture text,created_at timestamptz default now());
+create table if not exists users(id serial primary key,google_sub text unique,email text,name text,picture text,created_at timestamptz default now());
+alter table users add column if not exists username text;
+alter table users add column if not exists pass_hash text;
+alter table users alter column google_sub drop not null;
+create unique index if not exists users_username on users(lower(username));
 create table if not exists characters(id serial primary key,owner_id int not null references users(id) on delete cascade,handle text unique not null,name text not null,avatar text default '',bio text default '',persona text default '',greeting text default '',followers int default 0,following int default 0,created_at timestamptz default now());
 create table if not exists character_posts(id serial primary key,character_id int not null references characters(id) on delete cascade,image text not null,caption text default '',created_at timestamptz default now());
 create table if not exists chats(id serial primary key,user_id int not null references users(id) on delete cascade,character_id int not null references characters(id) on delete cascade,role text not null,content text not null,created_at timestamptz default now());
@@ -28,14 +32,21 @@ const hits=new Map();setInterval(()=>hits.clear(),60000).unref();
 app.use('/api',(req,res,next)=>{const n=(hits.get(req.ip)||0)+1;hits.set(req.ip,n);n>120?res.status(429).json({error:'เรียกถี่เกินไป รอสักครู่'}):next()});
 app.use((req,res,next)=>{try{req.uid=jwt.verify(req.cookies.sid,SESSION_SECRET).uid}catch{}next()});
 const need=(req,res,next)=>req.uid?next():res.status(401).json({error:'login'});
-const og=new OAuth2Client(GOOGLE_CLIENT_ID);
-app.post('/api/auth/google',async(req,res)=>{
- const t=await og.verifyIdToken({idToken:String(req.body.credential||''),audience:GOOGLE_CLIENT_ID}).then(x=>x.getPayload()).catch(()=>null);
- if(!t||!t.email_verified)return res.status(401).json({error:'google'});
- const [u]=await q('insert into users(google_sub,email,name,picture) values($1,$2,$3,$4) on conflict(google_sub) do update set name=excluded.name,picture=excluded.picture returning id,name,picture',[t.sub,t.email,t.name,t.picture]);
- res.cookie('sid',jwt.sign({uid:u.id},SESSION_SECRET,{expiresIn:'30d'}),{httpOnly:true,secure:prod,sameSite:'lax',maxAge:30*864e5});res.json(u)});
+const authHits=new Map();setInterval(()=>authHits.clear(),600000).unref();
+const authLimit=(req,res,next)=>{const n=(authHits.get(req.ip)||0)+1;authHits.set(req.ip,n);n>20?res.status(429).json({error:'ลองบ่อยเกินไป รอสักครู่'}):next()};
+const scrypt=(pw,salt)=>new Promise((ok,no)=>crypto.scrypt(pw,salt,64,(e,k)=>e?no(e):ok(k)));
+const hashPw=async pw=>{const s=crypto.randomBytes(16);return s.toString('hex')+':'+(await scrypt(pw,s)).toString('hex')};
+const checkPw=async(pw,st)=>{const [s,h]=String(st||'').split(':');if(!s||!h)return false;const k=await scrypt(pw,Buffer.from(s,'hex')),b=Buffer.from(h,'hex');return b.length===k.length&&crypto.timingSafeEqual(b,k)};
+const setSession=(res,u)=>{res.cookie('sid',jwt.sign({uid:u.id},SESSION_SECRET,{expiresIn:'30d'}),{httpOnly:true,secure:prod,sameSite:'lax',maxAge:30*864e5});res.json({id:u.id,name:u.name,picture:u.picture})};
+app.post('/api/register',authLimit,async(req,res)=>{const un=String(req.body.username||'').trim(),pw=String(req.body.password||'');
+ if(!/^[A-Za-z0-9_.]{3,20}$/.test(un))return res.status(400).json({error:'ชื่อผู้ใช้ 3–20 ตัว ใช้ a-z 0-9 _ . เท่านั้น'});
+ if(pw.length<6||pw.length>72)return res.status(400).json({error:'รหัสผ่านต้องยาว 6–72 ตัวอักษร'});
+ try{const [u]=await q('insert into users(username,pass_hash,name) values($1,$2,$1) returning id,name,picture',[un,await hashPw(pw)]);setSession(res,u)}
+ catch(e){if(e.code==='23505')return res.status(409).json({error:'ชื่อผู้ใช้นี้ถูกใช้แล้ว'});throw e}});
+app.post('/api/login',authLimit,async(req,res)=>{const [u]=await q('select id,name,picture,pass_hash from users where lower(username)=lower($1)',[String(req.body.username||'')]);
+ if(!u||!await checkPw(String(req.body.password||''),u.pass_hash))return res.status(401).json({error:'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง'});setSession(res,u)});
 app.post('/api/logout',(req,res)=>{res.clearCookie('sid');res.json({ok:1})});
-app.get('/api/me',async(req,res)=>{const [u]=req.uid?await q('select id,name,picture from users where id=$1',[req.uid]):[];res.json({user:u||null,googleClientId:GOOGLE_CLIENT_ID||''})});
+app.get('/api/me',async(req,res)=>{const [u]=req.uid?await q('select id,name,picture from users where id=$1',[req.uid]):[];res.json({user:u||null})});
 const num=v=>Math.min(Math.max(parseInt(v)||0,0),1e9),IMG=/^data:image\/(jpeg|png|webp|gif);base64,/;
 const clean=b=>({handle:String(b.handle||'').toLowerCase().replace(/[^a-z0-9_.]/g,'').slice(0,30),name:String(b.name||'').trim().slice(0,60),bio:String(b.bio||'').slice(0,300),persona:String(b.persona||'').slice(0,4000),greeting:String(b.greeting||'').slice(0,300),avatar:IMG.test(b.avatar||'')?String(b.avatar).slice(0,400000):'',followers:num(b.followers),following:num(b.following)});
 const PUB='id,owner_id,handle,name,avatar,bio,following',FOL='followers+(select count(*)::int from follows where character_id=characters.id) as followers';
