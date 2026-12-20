@@ -48,7 +48,7 @@ app.post('/api/login',authLimit,async(req,res)=>{const [u]=await q('select id,na
  if(!u||!await checkPw(String(req.body.password||''),u.pass_hash))return res.status(401).json({error:'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง'});setSession(res,u)});
 app.post('/api/logout',(req,res)=>{res.clearCookie('sid');res.json({ok:1})});
 app.get('/api/me',async(req,res)=>{const [u]=req.uid?await q('select id,name,picture from users where id=$1',[req.uid]):[];res.json({user:u||null})});
-const num=v=>Math.min(Math.max(parseInt(v)||0,0),1e9),IMG=/^data:image\/(jpeg|png|webp|gif);base64,/;
+const num=v=>Math.min(Math.max(parseInt(v)||0,0),1e9),IMG=/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+\/=]+$/;
 const clean=b=>({handle:String(b.handle||'').toLowerCase().replace(/[^a-z0-9_.]/g,'').slice(0,30),name:String(b.name||'').trim().slice(0,60),bio:String(b.bio||'').slice(0,300),persona:String(b.persona||'').slice(0,4000),greeting:String(b.greeting||'').slice(0,1000),meta:String(b.meta||'').slice(0,6000),avatar:IMG.test(b.avatar||'')?String(b.avatar).slice(0,400000):'',followers:num(b.followers),following:num(b.following)});
 const PUB='id,owner_id,handle,name,avatar,bio,following',FOL='followers+(select count(*)::int from follows where character_id=characters.id) as followers';
 app.get('/api/characters',async(req,res)=>res.json((await q(`select ${PUB},${FOL} from characters order by id desc limit 100`)).map(c=>({...c,mine:c.owner_id===req.uid}))));
@@ -71,6 +71,10 @@ app.post('/api/characters/:id/posts',need,async(req,res)=>{
  const [r]=await q('insert into character_posts(character_id,image,caption) select id,$2,$3 from characters where id=$1 and owner_id=$4 returning id',[req.params.id,String(req.body.image).slice(0,900000),String(req.body.caption||'').slice(0,500),req.uid]);
  r?res.json(r):res.sendStatus(404)});
 app.delete('/api/posts/:id',need,async(req,res)=>{await q('delete from character_posts p using characters c where p.id=$1 and p.character_id=c.id and c.owner_id=$2',[req.params.id,req.uid]);res.json({ok:1})});
+app.get('/api/feed',async(req,res)=>{const hs=String(req.query.h||'').toLowerCase().split(',').filter(x=>/^[a-z0-9_.]{1,30}$/.test(x)).slice(0,100);
+ res.json(await q('select p.id,p.caption,p.created_at,c.id cid,c.handle,c.name from character_posts p join characters c on c.id=p.character_id where c.handle=any($1) or c.owner_id=$2 or c.id in (select character_id from follows where user_id=$2) order by p.id desc limit 40',[hs,req.uid||0]))});
+app.get('/media/posts/:id',async(req,res)=>{const [p]=/^\d{1,9}$/.test(req.params.id)?await q('select image from character_posts where id=$1',[req.params.id]):[],m=p&&/^data:(image\/[a-z]+);base64,(.+)$/s.exec(p.image);
+ if(!m)return res.sendStatus(404);res.set({'content-type':m[1],'cache-control':'public,max-age=86400'}).send(Buffer.from(m[2],'base64'))});
 app.post('/api/characters/:id/follow',need,async(req,res)=>{const d=await q('delete from follows where user_id=$1 and character_id=$2 returning 1',[req.uid,req.params.id]);if(!d.length)await q('insert into follows(user_id,character_id) select $1,id from characters where id=$2 on conflict do nothing',[req.uid,req.params.id]);res.json({following:!d.length})});
 app.get('/api/characters/:id/chat',need,async(req,res)=>res.json((await q('select role,content,created_at from chats where user_id=$1 and character_id=$2 order by id desc limit 50',[req.uid,req.params.id])).reverse()));
 app.post('/api/characters/:id/chat',need,async(req,res)=>{
