@@ -51,7 +51,8 @@ app.get('/api/me',async(req,res)=>{const [u]=req.uid?await q('select id,name,pic
 const num=v=>Math.min(Math.max(parseInt(v)||0,0),1e9),IMG=/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+\/=]+$/;
 const clean=b=>({handle:String(b.handle||'').toLowerCase().replace(/[^a-z0-9_.]/g,'').slice(0,30),name:String(b.name||'').trim().slice(0,60),bio:String(b.bio||'').slice(0,300),persona:String(b.persona||'').slice(0,4000),greeting:String(b.greeting||'').slice(0,1000),meta:String(b.meta||'').slice(0,6000),avatar:IMG.test(b.avatar||'')?String(b.avatar).slice(0,400000):'',followers:num(b.followers),following:num(b.following)});
 const PUB='id,owner_id,handle,name,avatar,bio,following',FOL='followers+(select count(*)::int from follows where character_id=characters.id) as followers';
-app.get('/api/characters',async(req,res)=>res.json((await q(`select ${PUB},${FOL} from characters order by id desc limit 100`)).map(c=>({...c,mine:c.owner_id===req.uid}))));
+app.get('/api/characters',async(req,res)=>{const mine=req.query.mine==='1';
+ res.json((await q(`select ${PUB},${FOL} from characters ${mine?'where owner_id=$1 ':''}order by id desc limit 100`,mine?[req.uid||0]:[])).map(c=>({...c,mine:c.owner_id===req.uid})))});
 app.get('/api/characters/:handle',async(req,res)=>{
  const [c]=await q(`select ${PUB},${FOL},followers as followers_base,greeting,persona,meta from characters where handle=$1`,[req.params.handle.toLowerCase()]);if(!c)return res.sendStatus(404);
  c.mine=c.owner_id===req.uid;if(!c.mine){delete c.persona;delete c.followers_base;delete c.meta}
@@ -65,7 +66,11 @@ app.post('/api/characters',need,async(req,res)=>{
 app.put('/api/characters/:id',need,async(req,res)=>{
  const c=clean(req.body),[r]=await q('update characters set name=$3,avatar=$4,bio=$5,persona=$6,greeting=$7,followers=$8,following=$9,meta=$10 where id=$1 and owner_id=$2 returning handle',[req.params.id,req.uid,c.name,c.avatar,c.bio,c.persona,c.greeting,c.followers,c.following,c.meta]);
  r?res.json(r):res.sendStatus(404)});
-app.delete('/api/characters/:id',need,async(req,res)=>{await q('delete from characters where id=$1 and owner_id=$2',[req.params.id,req.uid]);res.json({ok:1})});
+app.delete('/api/characters/:id',need,async(req,res)=>{
+ if(!/^\d{1,9}$/.test(req.params.id))return res.sendStatus(404);
+ const [c]=await q('select handle from characters where id=$1 and owner_id=$2',[req.params.id,req.uid]);if(!c)return res.sendStatus(404);
+ if(String(req.body?.handle||'').trim().replace(/^@/,'').toLowerCase()!==c.handle)return res.status(400).json({error:'Handle ไม่ตรงกัน ยังไม่ได้ลบตัวละคร'});
+ await q('delete from characters where id=$1 and owner_id=$2',[req.params.id,req.uid]);res.json({ok:1})});
 app.post('/api/characters/:id/posts',need,async(req,res)=>{
  if(!IMG.test(req.body.image||''))return res.status(400).json({error:'รูปไม่ถูกต้อง'});
  const [r]=await q('insert into character_posts(character_id,image,caption) select id,$2,$3 from characters where id=$1 and owner_id=$4 returning id',[req.params.id,String(req.body.image).slice(0,900000),String(req.body.caption||'').slice(0,500),req.uid]);
@@ -77,6 +82,11 @@ app.get('/media/posts/:id',async(req,res)=>{const [p]=/^\d{1,9}$/.test(req.param
  if(!m)return res.sendStatus(404);res.set({'content-type':m[1],'cache-control':'public,max-age=86400'}).send(Buffer.from(m[2],'base64'))});
 app.post('/api/characters/:id/follow',need,async(req,res)=>{const d=await q('delete from follows where user_id=$1 and character_id=$2 returning 1',[req.uid,req.params.id]);if(!d.length)await q('insert into follows(user_id,character_id) select $1,id from characters where id=$2 on conflict do nothing',[req.uid,req.params.id]);res.json({following:!d.length})});
 app.get('/api/characters/:id/chat',need,async(req,res)=>res.json((await q('select role,content,created_at from chats where user_id=$1 and character_id=$2 order by id desc limit 50',[req.uid,req.params.id])).reverse()));
+app.delete('/api/characters/:id/chat',need,async(req,res)=>{
+ const role=req.body?.role==='user'?'user':req.body?.role==='assistant'?'assistant':'',content=String(req.body?.content??'').trim();
+ if(!role||!content||!/^\d{1,9}$/.test(req.params.id))return res.status(400).json({error:'bad'});
+ const r=await q("delete from chats where id=(select id from chats where user_id=$1 and character_id=$2 and role=$3 and btrim(content,E' \\t\\r\\n')=$4 order by id desc limit 1) returning id",[req.uid,req.params.id,role,role==='user'?content.slice(0,1000):content]);
+ res.json({deleted:r.length})});
 app.post('/api/characters/:id/chat',need,async(req,res)=>{
  const msg=String(req.body.message||'').trim().slice(0,1000);if(!msg)return res.status(400).json({error:'empty'});
  if(!ANTHROPIC_API_KEY)return res.status(503).json({error:'no-key'});
