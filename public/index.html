@@ -280,7 +280,6 @@ function prof(){const a=me();return`<div class="pt"><div class="plus pav"><butto
 function dm(){const a=me(),cs=Object.keys(a.chats).filter(h=>a.chats[h].length),ns=[...Object.keys(NPC),...Object.keys(DB.acc).filter(x=>x!==DB.cur)],nm=h=>esc(NPC[h]?.name||h)+(NPC[h]?.ver?VF:'');
 const row=(h,sub,btn='',g=1,u=0)=>`<div class="rw" ${g?`data-a="chat" data-h="${h}"`:''}><div class="zo">${av(h,56)}${NPC[h]?'<i></i>':''}</div><div class="m"><b style="${u?'':'font-weight:400'}">${nm(h)}</b><small style="${u?'color:var(--fg);font-weight:600':''}">${sub}</small></div>${btn}</div>`;
 return`<div class="srch">${ic('ai')}ค้นหาหรือถาม Meta AI</div>
-<button class="srch" style="width:100%;text-align:left;margin-top:8px;border:0;color:inherit;font:inherit" onclick="CharAI&&CharAI.open()">${ic('ai')}Character AI · แชทกับตัวละคร</button>
 <div class="nts" style="padding-top:70px"><div class="nt"><button class="plus" data-a="sheet" data-s="note"><div class="bub" style="${nst(a)}"><span class="t">${nt(a)||ph()}</span></div>${av(DB.cur,78)}</button><span class="mut">โน้ตของคุณ</span><em><u>✈</u> ตำแหน่งปิดอยู่</em></div><div class="nt"><div class="new"><i>ใหม่</i></div><div class="globe">🌍</div><span>แผนที่</span></div></div>
 <div class="h3" style="padding-top:12px">ข้อความ<a>คำขอ</a></div>
 ${cs.length?cs.sort((x,y)=>(a.chats[y].slice(-1)[0].at||0)-(a.chats[x].slice(-1)[0].at||0)).map(h=>{const l=a.chats[h].slice(-1)[0],u=l.f!=='me'&&(l.at||0)>((a.rd||{})[h]||0);return row(h,(l.f==='me'?'คุณ: ':'')+esc(l.img?'ส่งรูปภาพ':l.t)+(l.at?' · '+agoS(l.at):''),u?'<i class="zu"></i>':'',1,u)}).join(''):'<div class="ept">แชทจะแสดงที่นี่หลังจากที่คุณส่งหรือได้รับข้อความ <a>เริ่มต้นใช้งาน</a></div>'}
@@ -482,6 +481,7 @@ ${h('วิธีที่คุณใช้ Instagram')}${r('bkm','บันท
 ${h('โปรแกรมสมาชิก')}${r('dia','Instagram Plus','สมัครใช้บริการแล้ว')}${r('ver','Meta Verified','ไม่ได้สมัครสมาชิก')}${d}
 ${h('ใครบ้างที่สามารถดูเนื้อหาของคุณได้')}${r('lock','ความเป็นส่วนตัวของบัญชี')}${r('star','เพื่อนสนิท')}${r('blk','บัญชีที่ถูกบล็อก')}${r('eye','ซ่อนสตอรี่และไลฟ์')}${d}
 ${h('ฟีเจอร์ AI')}<button class="st-i" data-a="aikey">${ic('ai',g)}<span style="flex:1">AI API key</span><span class="mut" style="font-size:17px">${DB.ai&&(DB.ai.key||DB.ai.url)?'ตั้งค่าแล้ว':'ยังไม่ได้ตั้งค่า'}</span>${cv}</button>${d}
+<button class="st-i" onclick="CharAI&&CharAI.open()">${ic('ai',g)}<span style="flex:1">Character AI</span><span class="mut" style="font-size:17px">แชทกับตัวละคร</span>${cv}</button>${d}
 ${h('ลักษณะที่ปรากฏ')}${o.map(([k,t])=>`<button class="st-i" data-a="theme" data-t="${k}"><span style="flex:1">${t}</span><i class="rd ${th===k?'on':''}"></i></button>`).join('')}${d}
 ${h('การเข้าสู่ระบบ')}<button class="st-i" data-a="sheet" data-s="edit">แก้ไขโปรไฟล์</button><button class="st-i" data-a="sheet" data-s="menu">สลับบัญชี</button><button class="st-i" data-a="add">เพิ่มบัญชี</button><button class="st-i" style="color:#ff4d6d" data-a="out">ออกจากระบบ</button>
 </div></div>`}

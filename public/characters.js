@@ -1,6 +1,6 @@
 (()=>{
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let me=null,cfg='',root,stack=[];
+let me=null,root,stack=[];
 const api=async(p,o={})=>{const r=await fetch('/api'+p,{credentials:'same-origin',...o,headers:{'content-type':'application/json'},body:o.body?JSON.stringify(o.body):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||r.status),{status:r.status});return j};
 const css=`#cai{position:fixed;inset:0;z-index:60;background:var(--bg,#0b0f14);color:var(--fg,#fff);display:flex;flex-direction:column;font:16px/1.4 system-ui,sans-serif;animation:caiin .3s}@keyframes caiin{from{transform:translateX(100%)}}
 #cai header{display:flex;align-items:center;gap:8px;padding:14px;font-weight:700}#cai header b{flex:1;text-align:center}#cai button{color:inherit;background:none;border:0;font:inherit;cursor:pointer}
@@ -19,11 +19,8 @@ const pickImg=(px,q)=>new Promise(ok=>{const i=document.createElement('input');i
 const shell=(title,body,left='close',right='')=>{root.innerHTML=`<header><button data-go="${left}">‹</button><b>${esc(title)}</b>${right||'<span style="width:24px"></span>'}</header>${body}`};
 async function go(v,a,push=true){if(push)stack.push([v,a]);await V[v](a).catch(e=>{shell('ผิดพลาด',`<main><p class="err">${esc(e.message)}</p></main>`,'back')})}
 const V={
-async list(){const L=await api('/characters');shell('Character AI',`<main>${L.map(c=>`<button class="row" data-go="prof" data-a="${esc(c.handle)}">${av(c)}<span><b>${esc(c.name)}</b> <span class="mut">@${esc(c.handle)}</span><br><span class="mut">${esc(c.bio.slice(0,70))}</span></span></button>`).join('')||'<p class="mut">ยังไม่มีตัวละคร</p>'}</main>`,'close',me?'<button class="bt" data-go="studio">+ สร้าง</button>':'<button class="bt g" data-go="login">เข้าสู่ระบบ</button>')},
-async login(){shell('เข้าสู่ระบบ',`<main><p class="mut">ล็อกอินด้วย Google เพื่อแชทและสร้างตัวละคร</p><div id="gbtn"></div>${cfg?'':'<p class="err">ยังไม่ได้ตั้ง GOOGLE_CLIENT_ID บนเซิร์ฟเวอร์</p>'}</main>`,'back');if(!cfg)return;
- await new Promise(ok=>{if(window.google?.accounts)return ok();const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=ok;document.head.appendChild(s)});
- google.accounts.id.initialize({client_id:cfg,callback:async r=>{try{me=await api('/auth/google',{method:'POST',body:{credential:r.credential}});stack.pop();back()}catch(e){alert(e.message)}}});
- google.accounts.id.renderButton($('#gbtn'),{theme:'filled_black',size:'large',text:'continue_with'})},
+async list(){const L=await api('/characters');shell('Character AI',`<main>${L.map(c=>`<button class="row" data-go="prof" data-a="${esc(c.handle)}">${av(c)}<span><b>${esc(c.name)}</b> <span class="mut">@${esc(c.handle)}</span><br><span class="mut">${esc(c.bio.slice(0,70))}</span></span></button>`).join('')||'<p class="mut">ยังไม่มีตัวละคร</p>'}${me?`<p><button class="bt g" data-go="out">ออกจากระบบ (${esc(me.name)})</button></p>`:''}</main>`,'close',me?'<button class="bt" data-go="studio">+ สร้าง</button>':'<button class="bt g" data-go="login">เข้าสู่ระบบ</button>')},
+async login(){shell('เข้าสู่ระบบ',`<main><p class="mut">ใส่ชื่อผู้ใช้กับรหัสผ่านเพื่อแชทและสร้างตัวละคร ถ้ายังไม่มีบัญชีกด "สมัคร" ได้เลย</p><label>ชื่อผู้ใช้</label><input id="lu" autocapitalize="off" autocomplete="username" maxlength="20"><label>รหัสผ่าน</label><input id="lp" type="password" autocomplete="current-password" maxlength="72"><p class="err" id="lerr"></p><button class="bt" data-auth="login">เข้าสู่ระบบ</button> <button class="bt g" data-auth="register">สมัคร</button></main>`,'back')},
 async prof(h){const c=await api('/characters/'+encodeURIComponent(h));shell('@'+c.handle,`<main><div class="row big">${av(c)}<div><b>${esc(c.name)}</b><div class="st"><span><b>${c.posts.length}</b>โพสต์</span><span><b>${c.followers.toLocaleString()}</b>ผู้ติดตาม</span><span><b>${c.following.toLocaleString()}</b>กำลังติดตาม</span></div></div></div>
  <p style="white-space:pre-wrap">${esc(c.bio)}</p><button class="bt" data-go="chat" data-a="${esc(c.handle)}">แชท</button> ${c.mine?'':`<button class="bt g" data-follow="${c.id}">${c.following_me?'กำลังติดตาม':'ติดตาม'}</button>`} ${c.mine?`<button class="bt g" data-go="studio" data-a="${esc(c.handle)}">แก้ไข</button> <button class="bt g" data-addpost="${c.id}">+ โพสต์</button>`:''}
  <div class="gr">${c.posts.map(p=>`<img src="${esc(p.image)}" alt="" ${c.mine?`data-delpost="${p.id}"`:''}>`).join('')}</div>${c.mine&&c.posts.length?'<p class="mut">แตะรูปเพื่อลบ</p>':''}</main>`,'back')},
@@ -46,8 +43,9 @@ async function send(id){const i=root.querySelector('footer input'),t=i.value.tri
 function back(){stack.pop();const p=stack[stack.length-1];p?go(p[0],p[1],false):close()}
 function close(){root?.remove();root=null;stack=[]}
 async function open(){if(root)return;root=document.createElement('div');root.id='cai';document.body.appendChild(root);
- root.addEventListener('click',async e=>{const t=e.target.closest('[data-go],[data-send],[data-save],[data-addpost],[data-delpost],[data-delchar],[data-avatar],[data-follow]');if(!t)return;const d=t.dataset;
-  if('go' in d){d.go==='close'?close():d.go==='back'?back():go(d.go,d.a)}
+ root.addEventListener('click',async e=>{const t=e.target.closest('[data-auth],[data-go],[data-send],[data-save],[data-addpost],[data-delpost],[data-delchar],[data-avatar],[data-follow]');if(!t)return;const d=t.dataset;
+  if('go' in d){d.go==='close'?close():d.go==='back'?back():d.go==='out'?(await api('/logout',{method:'POST'}),me=null,stack=[],go('list')):go(d.go,d.a)}
+  else if(d.auth){try{me=await api('/'+d.auth,{method:'POST',body:{username:$('#lu').value,password:$('#lp').value}});stack.pop();back()}catch(x){$('#lerr').textContent=x.message}}
   else if(d.send)send(d.send);
   else if('avatar' in d){const u=await pickImg(256,.85);if(u){root._av=u;$('#apv').innerHTML=`<img class="av" src="${u}" alt="">`}}
   else if('save' in d){try{const b={name:$('#s-name').value,handle:$('#s-handle').value,bio:$('#s-bio').value,persona:$('#s-persona').value,greeting:$('#s-greet').value,followers:$('#s-fol').value,following:$('#s-fing').value,avatar:root._av||''};
@@ -57,7 +55,7 @@ async function open(){if(root)return;root=document.createElement('div');root.id=
   else if(d.delpost){if(confirm('ลบโพสต์นี้?')){await api('/posts/'+d.delpost,{method:'DELETE'});const p=stack.pop();go(p[0],p[1])}}
   else if(d.delchar){if(confirm('ลบตัวละครนี้ถาวร?')){await api('/characters/'+d.delchar,{method:'DELETE'});stack=[];go('list')}}});
  root.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('footer')){e.preventDefault();root.querySelector('[data-send]').click()}});
- try{const m=await api('/me');me=m.user;cfg=m.googleClientId}catch{}
+ try{me=(await api('/me')).user}catch{}
  go('list')}
 window.CharAI={open};
 })();
