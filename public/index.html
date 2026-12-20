@@ -1,4 +1,20 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* ===== หน้าข้อมูลแชท (กดชื่อในหน้าแชท) ===== */
+.zav{display:flex;flex:none;cursor:pointer}.zh .zn{cursor:pointer}
+.ci-top{display:flex;flex-direction:column;align-items:center;padding:2px 16px 0}
+.ci-av{display:grid;place-items:center;width:108px;height:108px;margin:6px 0 0}
+.ci-n{margin-top:18px;font-size:24px;font-weight:700;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px;max-width:100%;word-break:break-word}
+.ci-n svg{width:20px;height:20px;flex:none;color:var(--mut)}
+.ci-ac{display:flex;justify-content:space-around;padding:26px 6px 20px}
+.ci-a{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 4px;font-size:14px;line-height:1.2;text-align:center;white-space:nowrap}
+.ci-r{display:flex;align-items:center;gap:16px;width:100%;min-height:56px;padding:8px 16px;text-align:left}
+.ci-r:active{background:var(--sf)}
+.ci-i{width:28px;display:grid;place-items:center;flex:none}
+.ci-th{display:block;width:26px;height:26px;border-radius:50%;background:linear-gradient(160deg,#a43cf0,#4a5cf5)}
+.ci-t{flex:1;min-width:0}.ci-t b{display:block;font-size:18px;font-weight:600}.ci-t small{display:block;font-size:15px;color:var(--mut);margin-top:1px}
+.ci-tb{display:flex;margin-top:18px}.ci-tb button{flex:1;height:52px;display:grid;place-items:center;color:var(--mut);border-bottom:2px solid transparent}.ci-tb .on{color:var(--fg);border-color:var(--fg)}
+.ci-l{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--sf);word-break:break-all;color:var(--bl)}
+</style></head><body>
 <title>Instagram จำลอง</title>
 <meta name="claude:search" content="แอปจำลอง Instagram มีระบบสร้างบัญชีจำลอง โปรไฟล์ โพสต์รูปหลายรูป สตอรี่ (ข้อความหรือรูป ดูได้ 24 ชั่วโมง) ไลก์ คอมเมนต์ บันทึก และกล่องข้อความ แถบนำทางด้านล่างเป็นกระจก liquid glass แบบ iPhone ลากสลับแท็บได้ พร้อมแอนิเมชัน ใช้ต่อยอดเป็นเกมแชตกับ AI">
 <style>
@@ -237,6 +253,18 @@ box-shadow:inset 0 1.5px 1px rgba(255,255,255,.7),inset 0 -2px 3px rgba(255,255,
 .zu{flex:none;width:12px;height:12px;border-radius:50%;background:#4a5cf5}.zo{position:relative;flex:none}.zo i{position:absolute;right:0;bottom:0;width:17px;height:17px;border-radius:50%;background:#3ddc68;border:3px solid var(--bg)}
 
 .mm{display:flex;align-items:center;gap:10px;background:var(--sf);border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.35}.mm span{flex:1;word-break:break-word}.mm button{color:var(--mut)}.mm svg{width:20px;height:20px}.zh{cursor:pointer}
+
+/* ===== เมนูกดค้างข้อความ (ตอบกลับ / คัดลอก / ลบสำหรับคุณ / ยกเลิกการส่ง) ===== */
+.zm{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.xm{position:absolute;inset:0;z-index:30;animation:fi .18s}
+.xm-bg{position:absolute;inset:0;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.xm-rx{position:absolute;left:12px;right:12px;height:62px;border-radius:31px;background:var(--sf);display:flex;align-items:center;justify-content:space-between;padding:0 14px;box-shadow:0 8px 28px rgba(0,0,0,.28);animation:xmp .24s cubic-bezier(.2,.9,.25,1.2)}
+.xm-rx button{font-size:30px;line-height:1;width:40px;height:46px;display:grid;place-items:center}.xm-rx button:last-child{color:var(--mut);font-size:30px;font-weight:300}
+.xm-b{position:absolute;margin:0!important;display:block!important;pointer-events:none;overflow:hidden}.xm-b .zm{max-width:none!important;height:100%;box-sizing:border-box;overflow:hidden;animation:xmp .22s cubic-bezier(.2,.9,.25,1.2)}
+.xm-mn{position:absolute;width:232px;border-radius:26px;background:var(--sf);box-shadow:0 10px 34px rgba(0,0,0,.3);padding-bottom:6px;animation:xmp .24s cubic-bezier(.2,.9,.25,1.2)}
+.xm-t{padding:14px 20px 4px;color:var(--mut);font-size:15px;height:26px;box-sizing:content-box}
+.xm-r{display:flex;align-items:center;gap:16px;width:100%;height:56px;padding:0 20px;font-size:17px;text-align:left;box-sizing:border-box}.xm-r svg{width:26px;height:26px;stroke-width:1.8;flex:none}.xm-r span{flex:1}.xm-r.xm-red{color:#ff4d6d}.xm-r:active{background:var(--ed)}
+@keyframes xmp{from{opacity:0;transform:scale(.92)}}
 </style>
 <div id="app"><div id="v"></div><div id="tz"></div><input type="file" id="fi" accept="image/*" hidden><input type="file" id="fc" accept="image/*" capture="user" hidden><input type="file" id="fp" accept="image/*" multiple hidden><input type="file" id="fq" accept="image/*" capture="environment" hidden></div>
 <script>
@@ -281,7 +309,7 @@ const SRV={
   if(!L.length){try{(await SRV.j(`/characters/${c.id}/chat`)).forEach(m=>L.push({f:m.role==='user'?'me':c.handle,t:m.content,at:Date.parse(m.created_at)||Date.now(),seen:1}))}catch(e){}
    if(!L.length&&c.greeting)L.push({f:c.handle,t:c.greeting.replaceAll('{{user}}',DB.cur).replace(/\*\*(.+?)\*\*/g,'$1').replace(/\*(.+?)\*/g,'$1').replace(/^- /gm,'• '),at:Date.now()})}
   a.rd=a.rd||{};a.rd[c.handle]=Date.now();save();tab='dm';chat=c.handle;page=null;sheet=null;render()}};
-window.IGChat={open:SRV.open,refresh:()=>(CP.p=SRV.load()).then(()=>SRV.feed(1)).then(()=>{if(tab==='dm'&&!chat&&!page&&!sheet)render()})};
+window.IGChat={forget:h=>{h=String(h||'');if(!h||DB.acc[h])return;for(const u in DB.acc){const a=DB.acc[u];if(a.chats)delete a.chats[h];if(a.rd)delete a.rd[h];if(a.mute)delete a.mute[h];if(a.mem)delete a.mem[h];if(a.following)a.following=a.following.filter(x=>x!==h)}delete NPC[h];CP.l=CP.l.filter(p=>p.u!==h);CP.sig='';if(chat===h)chat=null;save();if(view==='app')render()},open:SRV.open,refresh:()=>(CP.p=SRV.load()).then(()=>SRV.feed(1)).then(()=>{if(tab==='dm'&&!chat&&!page&&!sheet)render()})};
 const TABS=['home','reels','dm','search','me'];
 let page=null,pgBack=null,tab='home',chat=null,sheet=null,pickE='🐱',view=DB.cur&&DB.acc[DB.cur]?'app':(Object.keys(DB.acc).length?'login':'signup');
 const me=()=>DB.acc[DB.cur];
@@ -311,7 +339,7 @@ return`<div class="srch">${ic('ai')}ค้นหาหรือถาม Meta AI
 ${cs.length?cs.sort((x,y)=>(a.chats[y].slice(-1)[0].at||0)-(a.chats[x].slice(-1)[0].at||0)).map(h=>{const l=a.chats[h].slice(-1)[0],u=l.f!=='me'&&(l.at||0)>((a.rd||{})[h]||0);return row(h,(l.f==='me'?'คุณ: ':'')+esc(l.img?'ส่งรูปภาพ':l.t)+(l.at?' · '+agoS(l.at):''),u?'<i class="zu"></i>':'',1,u)}).join(''):'<div class="ept">แชทจะแสดงที่นี่หลังจากที่คุณส่งหรือได้รับข้อความ <a>เริ่มต้นใช้งาน</a></div>'}
 ${ns.length?`<div class="h3 sp">แนะนำ</div>${ns.map(h=>row(h,'แตะเพื่อแชท')).join('')}<div class="h3 sp">บัญชีน่าติดตาม<a class="b">ดูทั้งหมด</a></div>${ns.map(h=>{const f=a.following.includes(h);return row(h,h,`<button class="bl ${f?'fb':''}" data-a="follow" data-h="${h}">${f?'กำลังติดตาม':'ติดตาม'}</button><button data-a="toast" data-m="ซ่อนคำแนะนำแล้ว">${ic('x','style="width:22px;height:22px"')}</button>`,0)}).join('')}`:''}`}
 function hdr(){const un=`<button class="un" data-a="sheet" data-s="menu">${DB.cur}${ic('chev')}</button>`,pl=`<button data-a="sheet" data-s="create">${ic('plus')}</button>`;
-if(chat){const n=NPC[chat],b=(k,m)=>`<button class="zb" data-a="toast" data-m="${m}: เร็วๆ นี้">${ic(k)}</button>`;return`<button class="zb" data-a="back">${ic('back')}</button><div class="zh" data-a="mem">${DB.acc[chat]&&stLive(DB.acc[chat]).length?ring(chat,46):av(chat,44)}<div class="zn"><b>${esc(n?.name||chat)}${n?.ver?VF:''}${ic('chevr')}</b><small>${n?'กำลังใช้งาน':'@'+esc(chat)}</small></div></div>${b('emj','อีโมจิ')}${b('ph','โทร')}${b('vid','วิดีโอคอล')}`}
+if(chat){const n=NPC[chat],b=(k,m)=>`<button class="zb" data-a="toast" data-m="${m}: เร็วๆ นี้">${ic(k)}</button>`;return`<button class="zb" data-a="back">${ic('back')}</button><div class="zh"><span class="zav" data-a="cav">${DB.acc[chat]&&stLive(DB.acc[chat]).length?ring(chat,46):av(chat,44)}</span><div class="zn" data-a="cinfo"><b>${esc(n?.name||chat)}${n?.ver?VF:''}${ic('chevr')}</b><small>${n?'กำลังใช้งาน':'@'+esc(chat)}</small></div></div>${b('emj','อีโมจิ')}${b('ph','โทร')}${b('vid','วิดีโอคอล')}`}
 return{home:`${pl}<span class="logo">Instagram</span><button data-a="toast" data-m="ยังไม่มีการแจ้งเตือน">${ic('heart')}</button>`,
 me:`${pl}${un}<span class="r"><button data-a="toast" data-m="Threads: เร็วๆ นี้">${ic('thr')}</button><button data-a="page" data-p="settings">${ic('menu')}</button></span>`,
 dm:`<span></span>${un}<button data-a="sugg">${ic('comp')}</button>`,
@@ -362,7 +390,7 @@ return`<div class="pg"><div class="ep-h"><button class="ep-bk" data-a="pgx">${ic
 <p class="mut ai-n">คีย์ถูกเก็บในเบราว์เซอร์เครื่องนี้เท่านั้น (localStorage) แต่ใครที่เปิดเครื่องหรือไฟล์นี้ก็อ่านได้ ควรใช้คีย์ที่จำกัดวงเงินหรือสิทธิ์ และไม่ส่งไฟล์ที่มีคีย์ให้คนอื่น</p></div></div></div>`}
 const PG={settings:()=>setHtml(),edit:()=>editHtml(),aikey:()=>aiHtml()};
 function syncPages(){
- const want=(page==='edit'||page==='aikey')&&pgBack==='settings'?['settings',page]:PG[page]?[page]:[],live=lv('pg');
+ const up=under(),want=up?[up,page]:PG[page]?[page]:[],live=lv('pg');
  live.forEach(e=>{if(!want.includes(e.dataset.pg))leave(e,320)});
  want.forEach((k,i)=>{const h=PG[k](),el=live.find(e=>e.dataset.pg===k);
   if(el){if(el._h!==h){patch(el,tpl(h));el._h=h}}
@@ -382,8 +410,9 @@ function syncSheet(){
  if(sheet==='note'){clearInterval(fT);fT=setInterval(fitNote,120);fitNote();$('#nt').focus()}}
 /* แท็บข้อความ: เว้นที่เหนือแถวโน้ตตามความสูงจริงของฟอง (ขึ้นบรรทัด 2 แล้วสูงขึ้น) ให้ห่างแถบค้นหา ≥20px เสมอ */
 function fitNotes(){const r=$('.nts');if(!r)return;const b=r.querySelector('.nt .bub');r.style.paddingTop=Math.max(64,(b?b.offsetHeight:0)+26)+'px'}
-let prevKey=null;
+let prevKey=null,xm=null,lp=null;
 function render(){
+ if(xm&&(!chat||view!=='app'))xmClose();
  if(view!=='app'){page=null;pgBack=null;prevKey=null;V.innerHTML=authView();return}
  if(!$('#main')){V.innerHTML=SHELL;prevKey=null;let y=0;$('#main').addEventListener('scroll',e=>{const t=e.target.scrollTop;if(Math.abs(t-y)>6){$('#nv').classList.toggle('mini',t>y&&t>30);y=t}},{passive:true})}
  /* เล่น animation เข้าเฉพาะตอนเปลี่ยนแท็บ/แชท/บัญชี — ถ้าอยู่หน้าเดิม (เช่น ปิดแผ่นรูปแล้วกลับหน้าแก้ไขโปรไฟล์) อัปเดตเงียบๆ */
@@ -402,12 +431,49 @@ let typ=null;
 const hm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,0)+':'+String(d.getMinutes()).padStart(2,0)},sepT=t=>new Date(t).toDateString()===new Date().toDateString()?hm(t):new Date(t).toLocaleDateString('th-TH',{day:'numeric',month:'short'})+' '+hm(t),GAP=12e5;
 function msgsHtml(h){const c=me().chats[h]||[];if(!c.length&&typ!==h)return'<div class="mut" style="margin:auto;text-align:center">พิมพ์ข้อความแรกเพื่อเริ่มคุย</div>';let o='',lm=-1;c.forEach((x,i)=>{if(x.f==='me')lm=i});
 c.forEach((x,i)=>{const p=c[i-1],n=c[i+1],M=x.f==='me',nw=!p||!p.at||!x.at||x.at-p.at>GAP,nx=!n||!n.at||!x.at||n.at-x.at>GAP;if(x.at&&nw)o+=`<div class="zs">${sepT(x.at)}</div>`;
-const g1=p&&p.f===x.f&&!nw,g2=n&&n.f===x.f&&!nx;o+=`<div class="zr${M?' me':''}${g1?' g1':''}${g2?' g2':''}">${M?'':`<span class="za">${g2?'':av(h,28)}</span>`}<div class="zm${x.img?' zi':''}">${x.img?`<img src="${IMGS[x.img]||''}" alt="">`:esc(x.t)}</div></div>`;
+const g1=p&&p.f===x.f&&!nw,g2=n&&n.f===x.f&&!nx;o+=`<div class="zr${M?' me':''}${g1?' g1':''}${g2?' g2':''}" data-i="${i}">${M?'':`<span class="za">${g2?'':av(h,28)}</span>`}<div class="zm${x.img?' zi':''}">${x.img?`<img src="${IMGS[x.img]||''}" alt="">`:esc(x.t)}</div></div>`;
 if(i===lm&&x.seen&&i===c.length-1)o+='<div class="zd">เห็นแล้ว</div>'});
 return o+(typ===h?`<div class="zr"><span class="za">${av(h,28)}</span><div class="zm ty"><i></i><i></i><i></i></div></div>`:'')}
 function chatHtml(){const a=me(),h=chat,o=DB.acc[h];a.rd=a.rd||{};a.rd[h]=Date.now();if(o&&o.chats[DB.cur])o.chats[DB.cur].forEach(x=>{if(x.f==='me')x.seen=1});save();
 return`<div class="msgs" id="ms">${msgsHtml(h)}</div><button class="zv" id="zv" data-a="dn" hidden>${ic('dn')}</button><div class="zc"><button class="zk" data-a="pic">${ic('cam')}</button><div class="zw"><input id="ci" placeholder="ส่งข้อความ..." autocomplete="off"><span class="zx"><button data-a="toast" data-m="ข้อความเสียง: เร็วๆ นี้">${ic('mic')}</button><button data-a="pic">${ic('gal')}</button><button data-a="toast" data-m="สติกเกอร์: เร็วๆ นี้">${ic('stk')}</button><button data-a="toast" data-m="เร็วๆ นี้">${ic('plus')}</button></span><button class="zy" data-a="msg">ส่ง</button></div></div>`}
 function paint(f){const m=$('#ms');if(!m)return;const n=f||m.scrollHeight-m.scrollTop-m.clientHeight<140;m.innerHTML=msgsHtml(chat);if(n)m.scrollTop=1e9}
+/* ===== เมนูกดค้างข้อความ: ลบสำหรับคุณ / ยกเลิกการส่ง ===== */
+Object.assign(I,{xrep:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v3"/>',xcpy:'<rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',xuns:'<circle cx="12" cy="12" r="9"/><path d="M9.5 8.5 8 10l1.5 1.5M8 10h5a2.5 2.5 0 0 1 0 5h-1.5"/>',xflg:'<path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-6l-4 3.5V17H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M12 8v3.5M12 13.8h.01"/>'});
+function xmClose(){if(!xm)return;const e=xm;xm=null;e.remove()}
+function xmOpen(row){
+ if(xm||!chat||!row)return;const a=me(),c=a.chats[chat]||[],x=c[+row.dataset.i],bub=row.querySelector('.zm');if(!x||!bub)return;
+ const r=bub.getBoundingClientRect(),vr=V.getBoundingClientRect(),W=vr.width,H=vr.height,M=x.f==='me',n=x.img?5:6,MW=232,MH=26+14+4+n*56+6,RH=62,G=12,T0=10;
+ const minT=T0+RH+G,avail=Math.max(80,H-minT-G-MH-14),bh=Math.min(r.height,avail),maxT=H-14-MH-G-bh;
+ const bt=Math.max(minT,Math.min(r.top-vr.top,maxT)),bl=r.left-vr.left,ml=Math.max(12,Math.min(M?bl+r.width-MW:bl,W-MW-12));
+ const cl=bub.cloneNode(true);cl.style.width=r.width+'px';
+ const rows=[['rep','xrep','ตอบกลับ'],['fw','dm','ส่งต่อ'],x.img?0:['cp','xcpy','คัดลอก'],['del','trash','ลบสำหรับคุณ'],M?['uns','xuns','ยกเลิกการส่ง',1]:['rp','xflg','รายงานปัญหา',1],['mr','dots','เพิ่มเติม']].filter(Boolean);
+ const el=document.createElement('div');el.className='xm';
+ el.innerHTML=`<div class="xm-bg"></div><div class="xm-rx" style="top:${bt-G-RH}px">${['❤️','😂','😮','😢','😡','👍'].map(e=>`<button data-xm="rx">${e}</button>`).join('')}<button data-xm="rx">+</button></div><div class="zr ${row.className.replace(/\bzr\b/,'').trim()} xm-b" style="left:${bl}px;top:${bt}px;width:${r.width}px;height:${bh}px"></div><div class="xm-mn" style="left:${ml}px;top:${bt+bh+G}px"><div class="xm-t">${x.at?hm(x.at):''}</div>${rows.map(([k,i,t,rd])=>`<button class="xm-r${rd?' xm-red':''}" data-xm="${k}">${ic(i)}<span>${t}</span>${k==='mr'?ic('chevr','style="width:20px;height:20px;opacity:.7"'):''}</button>`).join('')}</div>`;
+ el.querySelector('.xm-b').appendChild(cl);
+ const t0=Date.now();clearTimeout(toast.t);$('#tz').classList.remove('on');
+ el.onclick=e=>{if(Date.now()-t0<300)return;const b=e.target.closest('[data-xm]');if(!b){if(e.target.classList.contains('xm-bg'))xmClose();return}xmAct(b.dataset.xm,x)};
+ el.addEventListener('contextmenu',e=>e.preventDefault());
+ V.appendChild(el);xm=el;if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}}
+function xmAct(k,x){xmClose();
+ if(k==='cp')return copyTxt(x.t);if(k==='del')return delMsg(x,0);if(k==='uns')return delMsg(x,1);
+ toast(({rep:'ตอบกลับ',fw:'ส่งต่อ',rp:'รายงานปัญหา',mr:'เพิ่มเติม',rx:'รีแอคชัน'})[k]+': เร็วๆ นี้')}
+async function copyTxt(t){try{await navigator.clipboard.writeText(t)}catch(e){const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e2){}ta.remove()}toast('คัดลอกแล้ว')}
+/* mode 0 = ลบสำหรับคุณ · mode 1 = ยกเลิกการส่ง (ข้อความของเรา: ลบฝั่งอีกบัญชีด้วย)
+   ตัวละครจากเซิร์ฟเวอร์: ลบจากประวัติบนเซิร์ฟเวอร์ด้วย เพื่อให้ AI ไม่เห็นข้อความที่ลบไปแล้ว
+   ต้อง splice ที่ array เดิม (ไม่สร้างใหม่) เพราะ send() ถือ array นี้อยู่และจะ push คำตอบ AI ลงไป */
+function delMsg(x,mode){const a=me(),h=chat,c=a.chats[h];if(!c)return;const i=c.indexOf(x);if(i<0)return;c.splice(i,1);
+ const o=DB.acc[h],M=x.f==='me';let shared=false;
+ if(o&&M){const oc=o.chats[DB.cur]||[],k=oc.findIndex(y=>y.f===DB.cur&&y.at===x.at&&y.t===x.t&&(y.img||'')===(x.img||''));if(mode&&k>=0)oc.splice(k,1);else if(k>=0)shared=true}
+ if(x.img&&!shared)imgDel(x.img).catch(()=>{});
+ const n=NPC[h];if(n&&n.srv&&n.id&&!x.img)fetch(`/api/characters/${n.id}/chat`,{method:'DELETE',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({role:M?'user':'assistant',content:x.t})}).catch(()=>{});
+ save();const m=$('#ms'),y=m?m.scrollTop:0;paint();if(m&&m.scrollHeight-y-m.clientHeight>=140)m.scrollTop=y;
+ toast(mode?'ยกเลิกการส่งแล้ว':'ลบข้อความแล้ว')}
+const lpx=()=>{if(lp){clearTimeout(lp.t);lp=null}},xmRow=e=>{const b=e.target.closest&&e.target.closest('.zm:not(.ty)');return b&&chat&&b.closest('#ms')?b.closest('.zr[data-i]'):null};
+document.addEventListener('pointerdown',e=>{if(xm||e.button>0)return;const r=xmRow(e);if(!r)return;lp={x:e.clientX,y:e.clientY,t:setTimeout(()=>{lp=null;xmOpen(r)},380)}});
+document.addEventListener('pointermove',e=>{if(lp&&Math.hypot(e.clientX-lp.x,e.clientY-lp.y)>10)lpx()});
+document.addEventListener('pointerup',lpx);document.addEventListener('pointercancel',lpx);document.addEventListener('scroll',lpx,true);
+document.addEventListener('contextmenu',e=>{const r=xmRow(e);if(!r)return;e.preventDefault();lpx();xmOpen(r)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')xmClose()});
 async function send(img){const i=$('#ci'),t=img?'':i.value.trim();if(!img&&!t)return;const a=me(),h=chat,c=a.chats[h]=a.chats[h]||[],m=img?{f:'me',img,t:'ส่งรูปภาพ',at:Date.now()}:{f:'me',t,at:Date.now()},o=DB.acc[h];
 c.push(m);if(o)(o.chats[DB.cur]=o.chats[DB.cur]||[]).push({...m,f:DB.cur});a.rd=a.rd||{};a.rd[h]=Date.now();save();i.value='';i.closest('.zw').classList.remove('t');paint(1);
 if(o||!NPC[h])return;
@@ -420,7 +486,7 @@ function A(act,d){if(A2[act]&&A2[act](d)!==false)return;
  if(act==='msg')return send();if(act==='notec'){ncol=(ncol+1)%NCL.length;$('.nb').style.background=NCL[ncol]||'';$('#nt').style.color=ncol?'#fff':'';return}if(act==='pf'){$('#fi').click();return}if(act==='pc'){$('#fc').click();return}
  if(act==='pick'){pickE=d.e;document.querySelectorAll('.e').forEach(b=>b.classList.toggle('on',b.dataset.e===pickE));return}
  const er=m=>{$('#er').textContent=m;$('.fm').animate([{transform:'translateX(-9px)'},{transform:'translateX(9px)'},{transform:'none'}],{duration:260})};
- if(act==='chat'){if(NPC[d.h]&&NPC[d.h].srv&&!NPC[d.h].det)return SRV.open(d.h);chat=d.h}else if(act==='back')chat=null;else if(act==='newnote'){ncol=0;baseH=innerHeight;sheet='note'}else if(act==='noteok'){const t=$('#nt').value.replace(/\s+/g,' ').trim();if(!t)return toast('พิมพ์ข้อความก่อนแชร์');me().note={t,at:Date.now(),c:ncol};sheet=null;save()}else if(act==='noted'){me().note=null;sheet=null;save()}else if(act==='pd'){me().img=null;sheet=null;save();toast('ลบรูปแล้ว')}else if(act==='cropx'){sheet=null;cr=null}else if(act==='cropok'){const o=document.createElement('canvas');o.width=o.height=320;drawCr(o);me().img=o.toDataURL('image/jpeg',.88);sheet=null;cr=null;save();toast('อัปเดตรูปโปรไฟล์แล้ว')}else if(act==='go'){tab=d.k;chat=null;sheet=null}else if(act==='page')page=d.p;else if(act==='pgx'){page=(page==='edit'||page==='aikey')&&pgBack==='settings'?'settings':null;pgBack=null}else if(act==='aitog'){me().ai=!me().ai;save()}else if(act==='gender'){const g=['ไม่ระบุ','ผู้ชาย','ผู้หญิง','ไม่ต้องการระบุ'],a=me();a.gender=g[(g.indexOf(a.gender||g[0])+1)%g.length];save()}else if(act==='theme'){DB.theme=d.t;applyTheme();save()}else if(act==='follow'){const f=me().following,i=f.indexOf(d.h);i<0?f.push(d.h):f.splice(i,1);save();if(NPC[d.h]&&NPC[d.h].srv)SRV.feed(1)}
+ if(act==='chat'){if(NPC[d.h]&&NPC[d.h].srv&&!NPC[d.h].det)return SRV.open(d.h);chat=d.h}else if(act==='back')chat=null;else if(act==='newnote'){ncol=0;baseH=innerHeight;sheet='note'}else if(act==='noteok'){const t=$('#nt').value.replace(/\s+/g,' ').trim();if(!t)return toast('พิมพ์ข้อความก่อนแชร์');me().note={t,at:Date.now(),c:ncol};sheet=null;save()}else if(act==='noted'){me().note=null;sheet=null;save()}else if(act==='pd'){me().img=null;sheet=null;save();toast('ลบรูปแล้ว')}else if(act==='cropx'){sheet=null;cr=null}else if(act==='cropok'){const o=document.createElement('canvas');o.width=o.height=320;drawCr(o);me().img=o.toDataURL('image/jpeg',.88);sheet=null;cr=null;save();toast('อัปเดตรูปโปรไฟล์แล้ว')}else if(act==='go'){tab=d.k;chat=null;sheet=null}else if(act==='page')page=d.p;else if(act==='pgx'){page=under();pgBack=null}else if(act==='aitog'){me().ai=!me().ai;save()}else if(act==='gender'){const g=['ไม่ระบุ','ผู้ชาย','ผู้หญิง','ไม่ต้องการระบุ'],a=me();a.gender=g[(g.indexOf(a.gender||g[0])+1)%g.length];save()}else if(act==='theme'){DB.theme=d.t;applyTheme();save()}else if(act==='follow'){const f=me().following,i=f.indexOf(d.h);i<0?f.push(d.h):f.splice(i,1);save();if(NPC[d.h]&&NPC[d.h].srv)SRV.feed(1)}
  else if(act==='sheet'&&d.s==='edit'){pgBack=page;page='edit';sheet=null}
  else if(act==='sheet'){sheet=d.s;if(d.s==='note'){ncol=0;baseH=innerHeight;if(noteLive(me()))sheet='mynote'}}else if(act==='shx')sheet=null;
  else if(act==='sw'){DB.cur=d.u;sheet=null;tab='me';save()}
@@ -556,12 +622,13 @@ const findP=id=>{for(const u in DB.acc){const p=(DB.acc[u].posts||[]).find(x=>x.
 const feed=()=>{const f=new Set([DB.cur,...me().following]),l=[];f.forEach(u=>{const a=DB.acc[u];a&&(a.posts||[]).forEach(p=>l.push(p))});CP.l.forEach(p=>l.push(p));return l.sort((x,y)=>y.at-x.at)};
 const stUsers=()=>[...new Set([DB.cur,...me().following])].filter(u=>DB.acc[u]&&stLive(DB.acc[u]).length);
 /* ===== ฟีด โพสต์ แถบสตอรี่ กริดโปรไฟล์ ===== */
+const cpa=p=>p&&p.npc&&!DB.acc[p.u]&&NPC[p.u]&&NPC[p.u].srv?`data-a="cprof" data-h="${esc(p.u)}"`:'';
 function postHtml(p,v){const o=DB.acc[p.u]||(p.npc&&NPC[p.u]?{u:p.u}:null);if(!o)return'';const m=me(),lk=p.likes.includes(DB.cur),sv=(m.saved||[]).includes(p.id),n=p.imgs.length,hs=stLive(o).length,nf=x=>x?x.toLocaleString('en-US'):'';
-return`<div class="po${v?' pv':''}" data-pid="${p.id}"><div class="ph"><button class="phu" ${hs?`data-a="story" data-u="${p.u}"`:''}>${hs?ring(p.u,46):av(p.u,36)}<b>${esc(o.u)}</b></button><button data-a="open" data-s="pm" data-p="${p.id}">${ic('mn2')}</button></div>`+
+return`<div class="po${v?' pv':''}" data-pid="${p.id}"><div class="ph"><button class="phu" ${hs?`data-a="story" data-u="${p.u}"`:cpa(p)}>${hs?ring(p.u,46):av(p.u,36)}<b>${esc(o.u)}</b></button><button data-a="open" data-s="pm" data-p="${p.id}">${ic('mn2')}</button></div>`+
 `<div class="pc" style="aspect-ratio:${v?'1/1':'4/5'}" data-dbl="${p.id}"><div class="pcs">${p.imgs.map(i=>`<img src="${IMGS[i]||''}" alt="" draggable="false">`).join('')}</div></div>`+
 (n>1?`<div class="dots">${p.imgs.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:'')+
 `<div class="pa"><button class="pab ${lk?'lk':''}" data-a="like" data-p="${p.id}">${ic('heart')}<span>${nf(p.likes.length)}</span></button><button class="pab" data-a="open" data-s="cm" data-p="${p.id}">${ic('cmt')}<span>${nf(p.cm.length)}</span></button><button class="pab" data-a="toast" data-m="รีโพสต์: เร็วๆ นี้">${ic('rpt')}</button><button class="pab" data-a="toast" data-m="ส่งต่อ: เร็วๆ นี้">${ic('dm')}</button><button class="pab bm ${sv?'on':''}" data-a="save" data-p="${p.id}">${ic('bkm')}</button></div>`+
-(p.cap?`<div class="pcp"><b>${esc(o.u)}</b> <span class="ct">${esc(p.cap)}</span></div>`:'')+
+(p.cap?`<div class="pcp"><b ${cpa(p)}>${esc(o.u)}</b> <span class="ct">${esc(p.cap)}</span></div>`:'')+
 (p.cm.length?`<button class="pcl" data-a="open" data-s="cm" data-p="${p.id}">ดูความคิดเห็นทั้งหมด ${p.cm.length} รายการ</button>`:'')+
 `<div class="pdt">${ago(p.at)}</div></div>`}
 function storyBar(){const a=me(),mine=stLive(a).length,us=stUsers().filter(u=>u!==DB.cur);
@@ -569,7 +636,7 @@ const own=mine?`<button class="plus" data-a="story" data-u="${DB.cur}">${ring(DB
 return`<div class="st"><div class="sti">${own}<span>สตอรี่ของคุณ</span></div>${us.map(u=>`<button class="sti" data-a="story" data-u="${u}">${ring(u,88)}<span>${esc(u)}</span></button>`).join('')}</div>`}
 function home(){SRV.feed();const l=feed();return storyBar()+(l.length?l.map(postHtml).join(''):empty('📭','ยังไม่มีโพสต์ในฟีด','กด + เพื่อโพสต์รูปแรกของคุณ หรือติดตามคนอื่นเพื่อดูโพสต์'))}
 const grid=a=>`<div class="gr">${[...a.posts].sort((x,y)=>y.at-x.at).map(p=>`<button data-a="post" data-p="${p.id}"><img src="${IMGS[p.imgs[0]]||''}" alt="">${p.imgs.length>1?`<i>${ic('gal')}</i>`:''}</button>`).join('')}</div>`;
-function postPage(){const p=findP(pvP);return`<div class="pg"><div class="ep-h" style="border:0"><button class="ep-bk" data-a="pgx">${ic('back')}</button><div class="pp-t"><b>โพสต์</b><span>${p?esc(p.u):''}</span></div><span></span></div><div class="pgb">${p?postHtml(p,1):''}</div></div>`}
+function postPage(){const p=findP(pvP);return`<div class="pg"><div class="ep-h" style="border:0"><button class="ep-bk" data-a="pgx">${ic('back')}</button><div class="pp-t"><b>โพสต์</b><span ${cpa(p)}>${p?esc(p.u):''}</span></div><span></span></div><div class="pgb">${p?postHtml(p,1):''}</div></div>`}
 /* ===== แผ่น สร้าง / ความคิดเห็น / เมนูโพสต์ ===== */
 const shCls=s=>s==='pm'?'ms pmx':['mynote','photo','create'].includes(s)?'ms':s==='cm'?'tl':'';
 function crHtml(){const r=(i,t,a,x,b='')=>`<button class="cr-r" data-a="${a}" ${x}>${ic(i,'style="width:30px;height:30px;stroke-width:1.7"')}<span>${t}</span>${b}</button>`,s=t=>`data-m="${t}: เร็วๆ นี้"`;
@@ -693,10 +760,52 @@ const rc=c.slice(-6).map(x=>(x.f==='me'?'ผู้ใช้: ':'ตัวละ�
 let j;try{j=JSON.parse(r.slice(r.indexOf('['),r.lastIndexOf(']')+1))}catch(e){return}
 j.filter(x=>typeof x==='string'&&x.trim()).slice(0,5).forEach(t=>{t=t.trim().slice(0,160);if(!L.some(x=>x.t===t))L.push({id:uid(),t,at:Date.now()})});if(L.length>40)L.splice(0,L.length-40);save()}
 PG.mem=()=>{const n=NPC[chat],L=(me().mem||{})[chat]||[];return`<div class="pg"><div class="ep-h"><button class="ep-bk" data-a="pgx">${ic('back')}</button><b>ความจำของ ${esc(n?.name||chat)}</b><span></span></div><div class="pgb"><div class="ai-w"><p class="mut ai-p">สิ่งที่ตัวละครจำเกี่ยวกับคุณ และใช้ตอนตอบครั้งต่อไป ระบบจดให้อัตโนมัติทุกๆ 3 ข้อความ (ต้องตั้ง API key) เก็บในเครื่องนี้เท่านั้น</p>${L.map(x=>`<div class="mm"><span>${esc(x.t)}</span><button data-a="memd" data-i="${x.id}">${ic('x')}</button></div>`).join('')||'<div class="mut">ยังไม่มีความจำ</div>'}<input id="memi" data-keep placeholder="เพิ่มความจำเอง เช่น ชอบกินส้มตำ" maxlength="160" autocomplete="off"><button class="bl" data-a="memadd">เพิ่ม</button>${L.length?'<button class="dl" data-a="memclr">ลบความจำทั้งหมด</button>':''}</div></div></div>`};
-Object.assign(A2,{mem:()=>{if(NPC[chat]&&NPC[chat].id&&!SRV.own()&&window.CharAI)return CharAI.open('mem',NPC[chat].id);pgBack=null;page='mem';render()},
+Object.assign(A2,{cprof:d=>{window.CharAI&&CharAI.open('prof',d.h,1)},mem:()=>{if(NPC[chat]&&NPC[chat].id&&!SRV.own()&&window.CharAI)return CharAI.open('mem',NPC[chat].id,1);pgBack=page==='cinfo'?'cinfo':null;page='mem';render()},
  memd:d=>{const L=(me().mem||{})[chat]||[],i=L.findIndex(x=>x.id===d.i);if(i>=0)L.splice(i,1);save();render()},
  memadd:()=>{const e=$('#memi'),t=e.value.trim();if(!t)return;const a=me();a.mem=a.mem||{};(a.mem[chat]=a.mem[chat]||[]).push({id:uid(),t:t.slice(0,160),at:Date.now()});e.value='';save();render()},
  memclr:()=>{if(confirm('ลบความจำทั้งหมดของตัวละครนี้?')){me().mem[chat]=[];save();render()}}});
+/* ===== หน้าข้อมูลแชท: กดชื่อในหน้าแชท → หน้านี้ (ความจำอยู่ที่นี่) · กดรูป → สตอรี่ ถ้าไม่มีสตอรี่ → โปรไฟล์ ===== */
+Object.assign(I,{
+usr:'<circle cx="12" cy="8" r="4"/><path d="M4.500 21c.8-4 3.800-6 7.500-6s6.700 2 7.500 6"/>',
+nic:'<circle cx="9" cy="8" r="4"/><path d="M2.500 20c.6-3.600 3-5.500 6.500-5.500M14 21l3.500-8 3.500 8M15.200 18.500h4.600"/>',
+tmr:'<circle cx="12" cy="12" r="9" stroke-dasharray="3.200 3.200"/><path d="M12 7v5l3 2"/>',
+grp:'<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.5-3.600 3-5.500 6.500-5.500s6 1.900 6.500 5.500M18 5v6M15 8h6"/>',
+warn:'<path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-6l-4 4v-4H6a2 2 0 0 1-2-2z"/><path d="M12 7.500v4M12 14.500v.01"/>',
+mem2:'<rect x="5" y="3" width="14" height="18" rx="2.500"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+lnk:'<path d="M10 14a4.500 4.500 0 0 0 6.400 0l3-3a4.500 4.500 0 0 0-6.400-6.400l-1 1M14 10a4.500 4.500 0 0 0-6.400 0l-3 3a4.500 4.500 0 0 0 6.400 6.400l1-1"/>',
+mdv:'<rect x="3" y="7" width="13" height="13" rx="3"/><path d="M8 4h10a3 3 0 0 1 3 3v10"/><path d="m8 11.500 4 2.500-4 2.500z"/>',
+boff:'<path d="M6 9a6 6 0 0 1 12 0c0 6 2 7.500 2 7.500H4S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0M4 4l16 16"/>'});
+let ciTab=0,uv=null;
+function under(){return(page==='edit'||page==='aikey')&&pgBack==='settings'?'settings':(page==='uprof'||page==='mem')&&pgBack==='cinfo'&&PG.cinfo?'cinfo':null}
+const ciImgs=h=>(me().chats[h]||[]).filter(x=>x.img&&IMGS[x.img]).map(x=>x.img);
+const ciLinks=h=>{const o=[];(me().chats[h]||[]).forEach(x=>{if(x.t&&!x.img)(x.t.match(/https?:\/\/[^\s<>"']+/g)||[]).forEach(u=>{if(!o.includes(u))o.push(u)})});return o};
+function cinfoHtml(){const a=me(),h=chat,n=NPC[h],o=DB.acc[h],nm=esc(n?.name||h),L=(a.mem||{})[h]||[],mu=(a.mute||{})[h],hs=o&&stLive(o).length,
+ srvMem=!!(n&&n.id&&!SRV.own()&&window.CharAI),g='style="width:26px;height:26px;stroke-width:1.8;flex:none"',
+ ab=(i,t,x)=>`<button class="ci-a" ${x}>${ic(i,'style="width:30px;height:30px;stroke-width:1.8"')}<span>${t}</span></button>`,
+ tt=m=>`data-a="toast" data-m="${m}: เร็วๆ นี้"`,
+ r=(ico,t,s,x)=>`<button class="ci-r" ${x}><span class="ci-i">${ico}</span><span class="ci-t"><b>${t}</b>${s?`<small>${s}</small>`:''}</span>${ic('chevr','style="width:22px;height:22px;color:var(--mut);flex:none"')}</button>`,
+ im=ciImgs(h),lk=ciLinks(h);let body;
+ if(ciTab===1)body=im.length?`<div class="gr">${im.map(k=>`<button><img src="${IMGS[k]}" alt=""></button>`).join('')}</div>`:empty('🖼️','ยังไม่มีรูปหรือวิดีโอ','รูปที่ส่งในแชทนี้จะแสดงที่นี่');
+ else if(ciTab===2)body=lk.length?lk.map(u=>`<a class="ci-l" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${ic('lnk',g)}<span>${esc(u)}</span></a>`).join(''):empty('🔗','ยังไม่มีลิงก์','ลิงก์ที่ส่งในแชทนี้จะแสดงที่นี่');
+ else body=empty('🔁','ยังไม่มีสิ่งที่แชร์','รีลและโพสต์ที่แชร์ในแชทนี้จะแสดงที่นี่');
+ return`<div class="pg"><div class="ep-h" style="border:0"><button class="ep-bk" data-a="pgx">${ic('back')}</button><span></span><span></span></div><div class="pgb">
+<div class="ci-top"><button class="ci-av" data-a="cav">${hs?ring(h,116):av(h,104)}</button><div class="ci-n">${nm}${n?.ver?VF:''}</div></div>
+<div class="ci-ac">${ab('usr','โปรไฟล์','data-a="cprofile"')}${ab('search','ค้นหา',tt('ค้นหา'))}${ab(mu?'boff':'bell',mu?'เปิดการแจ้งเตือน':'ปิดการแจ้งเตือน','data-a="cmute"')}${ab('dots','ตัวเลือก',tt('ตัวเลือก'))}</div>
+${r('<i class="ci-th"></i>','ปรับแต่ง','ธีมและแบบอักษร',tt('ปรับแต่ง'))}${r(ic('music',g),'เพลงธีม','ปิด',tt('เพลงธีม'))}${r(ic('nic',g),'ชื่อเล่น','',tt('ชื่อเล่น'))}${r(ic('mem2',g),'ความจำ',srvMem?'':L.length?L.length+' รายการ':'ยังไม่มี','data-a="mem"')}${r(ic('tmr',g),'ข้อความที่จะหายไป','ปิด',tt('ข้อความที่จะหายไป'))}${r(ic('lock',g),'ความเป็นส่วนตัวและความปลอดภัย','',tt('ความเป็นส่วนตัวและความปลอดภัย'))}${r(ic('grp',g),'สร้างแชทกลุ่ม','',tt('สร้างแชทกลุ่ม'))}${r(ic('warn',g),'เกิดข้อผิดพลาดขึ้น','',tt('รายงานปัญหา'))}
+<div class="ci-tb">${['rpt','mdv','lnk'].map((k,i)=>`<button class="${i===ciTab?'on':''}" data-a="citab" data-i="${i}">${ic(k)}</button>`).join('')}</div>${body}</div></div>`}
+function uprofHtml(){const u=uv,o=DB.acc[u];if(!o)return'<div class="pg"></div>';const f=me().following.includes(u),hs=stLive(o).length&&stUsers().includes(u),ps=o.posts||[];
+return`<div class="pg"><div class="ep-h"><button class="ep-bk" data-a="pgx">${ic('back')}</button><b>${esc(o.u)}</b><span></span></div><div class="pgb"><div class="pt" style="padding-top:18px"><div class="pav">${hs?`<button data-a="story" data-u="${esc(u)}">${ring(u,91)}</button>`:av(u,85)}</div><div class="pi"><div class="nm">${esc(o.name)}<span>${esc(o.pron||'')}</span></div><div class="stt"><div><b>${ps.length}</b>โพสต์</div><div><b>${o.followers||0}</b>ผู้ติดตาม</div><div><b>${(o.following||[]).length}</b>กำลังติดตาม</div></div></div></div>
+<div class="bio">${esc(o.bio||'')}</div><div class="bt"><button data-a="follow" data-h="${esc(u)}" ${f?'':'style="background:var(--bl);color:#fff"'}>${f?'กำลังติดตาม':'ติดตาม'}</button><button data-a="uclose">ส่งข้อความ</button></div>
+<div class="tabs"><button class="on">${ic('grid')}</button><button>${ic('tag')}</button></div>${ps.length?grid(o):empty('🌱','ยังไม่มีโพสต์','โพสต์ของ '+esc(u)+' จะแสดงที่นี่')}</div></div>`}
+Object.assign(PG,{cinfo:()=>cinfoHtml(),uprof:()=>uprofHtml()});
+Object.assign(A2,{
+ cinfo:()=>{const h=chat;ciTab=ciImgs(h).length?1:ciLinks(h).length?2:0;pgBack=null;page='cinfo';render()},
+ cav:()=>{const h=chat;if(DB.acc[h]&&stLive(DB.acc[h]).length&&stUsers().includes(h))return openStory(h);A2.cprofile()},
+ cprofile:()=>{const h=chat,n=NPC[h];if(n&&n.srv&&window.CharAI)return CharAI.open('prof',h,1);
+  if(DB.acc[h]){pgBack=page==='cinfo'?'cinfo':null;uv=h;page='uprof';render();return}toast('ยังไม่มีหน้าโปรไฟล์ของตัวละครนี้')},
+ uclose:()=>{page=null;pgBack=null;render()},
+ citab:d=>{ciTab=+d.i;render()},
+ cmute:()=>{const a=me(),m=a.mute=a.mute||{};if(m[chat])delete m[chat];else m[chat]=1;save();render();toast(m[chat]?'ปิดการแจ้งเตือนแล้ว':'เปิดการแจ้งเตือนแล้ว')}});
 imgLoad().catch(()=>{}).then(()=>{sweepSt();render()});CP.p=SRV.load();CP.p.then(()=>{if(tab==='dm'&&!chat&&!page&&!sheet)render()});
 </script>
 
